@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ c.address }} — Container Vision{% endblock %}
+
+{% block content %}
+  <div class="addr-title">{{ c.address }}</div>
+  <div class="meta">Текущий уровень: <b>{{ c.fill_percent }}%</b> · Обновлено: {{ c.updated_at }}</div>
+
+  {% if c.image_key %}
+    <img src="{{ url_for('static', filename=c.image_key) }}" alt="Фото контейнера" class="photo" />
+  {% else %}
+    <div class="photo">Фото недоступно</div>
+  {% endif %}
+
+  <a class="back" href="{{ url_for('index') }}">← к списку</a>
+{% endblock %}
+

@@ -1,0 +1,387 @@
+/* ====== БАЗА ====== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-body: #020617;
+    --bg-card: rgba(15, 23, 42, 0.96);
+    --bg-card-soft: rgba(15, 23, 42, 0.75);
+    --border-subtle: rgba(148, 163, 184, 0.3);
+    --border-strong: rgba(148, 163, 184, 0.5);
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --accent-blue: #38bdf8;
+    --accent-orange: #fb923c;
+    --accent-purple: #a855f7;
+    --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.85);
+
+    --radius-xl: 24px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+}
+
+/* Тёмный фон, центрируем приложение */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text-main);
+    background:
+        radial-gradient(circle at 0% 0%, #1f2937 0, transparent 45%),
+        radial-gradient(circle at 100% 100%, #4c1d95 0, transparent 45%),
+        var(--bg-body);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Внешняя рамка — как на твоём макете, но в тёмной теме */
+
+.app-frame {
+    width: min(1160px, 100% - 40px);
+    min-height: 80vh;
+    border-radius: 40px;
+    border: 2px solid rgba(148, 163, 184, 0.35);
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 55%),
+                radial-gradient(circle at bottom right, rgba(248, 250, 252, 0.03), transparent 55%),
+                rgba(15, 23, 42, 0.98);
+    box-shadow: var(--shadow-soft);
+    padding: 24px 32px 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Если в шаблоне нет app-frame, можно повесить стили на .wrap */
+.wrap {
+    width: min(1160px, 100% - 48px);
+    min-height: 80vh;
+    border-radius: 40px;
+    border: 2px solid rgba(148, 163, 184, 0.35);
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.08), transparent 55%),
+                radial-gradient(circle at bottom right, rgba(248, 250, 252, 0.03), transparent 55%),
+                rgba(15, 23, 42, 0.98);
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.85);
+    padding: 20px 28px 26px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ====== ШАПКА ====== */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    margin-bottom: 12px;
+}
+
+.brand {
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.brand .c1 {
+    background: linear-gradient(135deg, #38bdf8, #22c55e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.brand .c2 {
+    background: linear-gradient(135deg, #fb923c, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* маленькая «плашка версии» рядом с логотипом, если захочешь */
+.brand-badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    padding: 3px 6px;
+    border-radius: 999px;
+    background: rgba(15, 118, 110, 0.7);
+    color: #e0f2fe;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 3px;
+    transition: color 0.18s ease;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+    transition: width 0.18s ease;
+}
+
+.nav a:hover {
+    color: #f9fafb;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* ====== Список контейнеров ====== */
+
+.page-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 14px 0 10px;
+    color: #e5e7eb;
+}
+
+.subtle-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+/* обёртка списка, чтобы строки не липли к краям */
+
+#container-list {
+    margin-top: 4px;
+}
+
+/* одна строка контейнера */
+
+.row {
+    display: grid;
+    grid-template-columns: minmax(220px, 1.5fr) auto auto auto;
+    column-gap: 18px;
+    row-gap: 8px;
+    align-items: center;
+    background: var(--bg-card-soft);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+    transition:
+        background 0.16s ease,
+        transform 0.12s ease,
+        box-shadow 0.18s ease,
+        border-color 0.16s ease;
+}
+
+.row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 55%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+}
+
+.row:hover {
+    background: var(--bg-card);
+    transform: translateY(-1px);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.9);
+    border-color: var(--border-strong);
+}
+
+.row:hover::before {
+    opacity: 1;
+}
+
+.addr {
+    font-size: 15px;
+    color: #f9fafb;
+}
+
+/* блок с иконкой контейнера и процентом */
+
+.bin-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start;
+}
+
+.bin {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+}
+
+/* подпись процента рядом с иконкой */
+
+.percent-label {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #f9fafb;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9);
+}
+
+/* время последнего обновления */
+
+.time {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ссылка "фото контейнера" */
+
+.link {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent-blue);
+    text-decoration: none;
+    position: relative;
+    padding-right: 14px;
+}
+
+.link::after {
+    content: "↗";
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+.link:hover {
+    color: #e0f2fe;
+    text-decoration: underline;
+}
+
+/* ====== Детальная страница контейнера ====== */
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.back::before {
+    content: "←";
+    font-size: 14px;
+}
+
+.back:hover {
+    color: var(--text-main);
+}
+
+.meta {
+    font-size: 14px;
+    margin-bottom: 14px;
+    color: #cbd5f5;
+}
+
+.meta b {
+    color: #facc15;
+}
+
+/* фото контейнера */
+
+.photo {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    background: #020617;
+    padding: 8px;
+    box-shadow: 0 18px 38px rgba(15, 23, 42, 0.95);
+}
+
+.photo.placeholder {
+    padding: 28px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ====== Адаптив ====== */
+
+@media (max-width: 900px) {
+    .app-frame {
+        padding-inline: 18px;
+        border-radius: 30px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .nav {
+        gap: 14px;
+    }
+
+    .row {
+        grid-template-columns: 1.4fr 1fr;
+        grid-template-rows: auto auto;
+        column-gap: 10px;
+    }
+
+    .row > div:nth-child(3),
+    .row > div:nth-child(4) {
+        justify-self: flex-start;
+        margin-top: 4px;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        align-items: stretch;
+        justify-content: stretch;
+    }
+
+    .app-frame {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+    }
+
+    .bin-wrap {
+        justify-content: flex-start;
+    }
+}
+

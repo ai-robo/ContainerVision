@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Container Vision{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="c1">Container</span> <span class="c2">Vision</span>
+      </div>
+      <nav class="nav">
+        <a href="#">Статистика</a>
+        <a href="#">Поддержка</a>
+        <a href="#">Вход</a>
+      </nav>
+    </div>
+
+    {% block content %}{% endblock %}
+  </div>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
+

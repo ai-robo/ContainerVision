@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Container Vision — сводка{% endblock %}
+
+{% block content %}
+  <div id="container-list" class="list">
+    {% for c in containers %}
+      {% set fill = c.fill_percent if c.fill_percent <= 100 else 100 %}
+      {% set h = 42 %}
+      {% set y0 = 46 - h %}
+      {% set filled_h = (h * fill) // 100 %}
+      {% set fill_y = 46 - filled_h %}
+      {% set color = ("#69c24a" if fill < 40 else "#f1c933" if fill < 70 else "#f39c12" if fill < 90 else "#e74c3c") %}
+
+      <div class="row" id="row-{{ c.id }}" data-id="{{ c.id }}">
+        <div class="addr" data-field="address">{{ c.address }}</div>
+
+        <div class="bin-wrap" data-field="bin" title="{{ c.fill_percent }}%">
+          <svg class="bin" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="14" y="18" width="36" height="38" rx="6" ry="6" fill="#2f7d79"/>
+            <rect x="12" y="12" width="40" height="8" rx="3" ry="3" fill="#2f7d79"/>
+            <rect x="20" y="{{ 46 - 42 }}" width="24" height="42" rx="4" ry="4" fill="#e8efef"/>
+            <rect x="20" y="{{ 46 - ((42 * fill) // 100) }}" width="24" height="{{ (42 * fill) // 100 }}" rx="4" ry="4" fill="{{ color }}"/>
+            <rect x="20" y="{{ 46 - 42 }}" width="24" height="42" rx="4" ry="4" fill="none" stroke="#275b58" stroke-width="1.5"/>
+          </svg>
+          <div class="percent-label" data-field="percent">{{ c.fill_percent }}%</div>
+        </div>
+
+        <div class="time" data-field="updated_at">{{ c.updated_at }}</div>
+        <div><a class="link" data-field="photo-link" href="{{ url_for('detail', cid=c.id) }}">фото контейнера</a></div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
+
